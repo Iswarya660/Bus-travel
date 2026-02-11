@@ -1,0 +1,84 @@
+<!-- <!-- [
+{name:"Rahul", score:50},
+{name:"kiran",score:20}
+] -->
+
+<!-- let students = [
+{name:"rahul", score:50},
+{name:"kiran", score:20}
+];
+localStorage.setItem("students", JSON.stringify(students));
+console.log("saved Successful") -->
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LocalStorage Array Example</title>
+</head>
+<body>
+
+<h3>Student Results</h3>
+
+<button onclick="saveData()">Save Data</button>
+<button onclick="showData()">View Results</button>
+<button onclick="clearAll()">Clear All</button>
+
+<div id="output" style="margin-top:20px; font-size:18px;"></div>
+
+<script>
+
+    // Save to localStorage
+    function saveData() {
+        let students = [
+            { name: "Rahul", score: 50 },
+            { name: "Kiran", score: 20 }
+        ];
+
+        localStorage.setItem("students", JSON.stringify(students));
+
+        document.getElementById("output").innerHTML = "✔ Data Saved!";
+    }
+
+    // Viewing Results
+    function showData() {
+
+        let data = localStorage.getItem("students");
+
+        if (!data) {
+            document.getElementById("output").innerHTML = "No data found!";
+            return;
+        }
+
+        let studentsArray = JSON.parse(data);
+
+        // map()
+        let list1 = studentsArray.map(s => `${s.name} - ${s.score}`).join("<br>");
+
+        // filter()
+        let passed = studentsArray.filter(s => s.score >= 35)
+                                  .map(s => `${s.name} - ${s.score}`)
+                                  .join("<br>");
+
+        // sort()
+        let sorted = studentsArray.sort((a, b) => b.score - a.score)
+                                  .map(s => `${s.name} - ${s.score}`)
+                                  .join("<br>");
+
+        // Display in output div
+        document.getElementById("output").innerHTML = `
+            <b>All Students (map):</b><br>${list1}<br><br>
+            <b>Passed Students (filter):</b><br>${passed}<br><br>
+            <b>Sorted by Score (sort):</b><br>${sorted}
+        `;
+    }
+
+    // 4️BONUS: Clear All
+    function clearAll() {
+        localStorage.removeItem("students");
+        document.getElementById("output").innerHTML = "LocalStorage Cleared!";
+    }
+
+</script>
+
+</body>
+</html>

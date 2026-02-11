@@ -1,0 +1,20 @@
+/* p::before{ */
+    content:"😆";
+/* } */
+p::after{
+    content:"end...";
+    color:orange;
+}
+p::first-letter{
+    color:gold;
+    background-color:gray;
+    border-radius: 2rem;
+    font-size: xx-large;
+}
+li::before{
+    content:"🤗";
+}
+li::after{
+    content:"😀";
+}
+li::

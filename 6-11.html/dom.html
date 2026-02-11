@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student list</title>
+</head>
+<body>
+    <div id = "test">hello<b>world</b></div>
+    <p class = "msg">Hi hello</p>
+    <ul id="list"><li>one</li></ul>
+    <div id = "demo">Text</div>
+    <ul id="items">
+        <li>Apple</li>
+        <li>Banana</li>
+    </ul>
+    <h2>student names</h2>
+    <ul id="students">
+        <li>anjan</li>
+        <li>abhi</li>
+        <li>aishu</li>
+        <li>chinni</li>
+        <li>lasya</li>
+    </ul>
+    <button id="addBtn">Add Name</button>
+    <button id="removebtn">remove last</button>
+    <input type="text" id="newName" placeholder="enter student name"/>
+    <button id="addBtn">Add Name</button>
+    <button id="removebtn">remove last</button>
+</body>
+<script>
+    console.log(document.getElementById("test").innerText);
+    console.log(document.getElementById("test").innerHTML);
+    // output:helloworld
+    const msg = document.getElementsByClassName("msg")
+    console.log(msg[1].textContent);
+    // output hi
+
+    // 3 que--
+    const ul = document.getElementById("list");
+    const li = document.createElement("li");
+    li.innerText = "Two";
+    ul.appendChild(li);
+    console.log(li.innerHTML);
+// oputput:one
+// 4 que----
+document.querySelector("#demo").append("js");
+console.log(document.getElementById("demo").textContent);
+// 5 que--
+const list = document.getElementById("items");
+list.removeChild(list.firstElementChild);
+   console.log(list.innerText);
+
+
+const list1 = document.getElementById("studenst");
+const addBtn = document.getElementById("addBtn");
+const removebtn = document.getElementById("removeBtn");
+const input = document.getElementById("newname");
+
+</script>
+</html>
+

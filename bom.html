@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 id="output"></h2>
+    <button onclick="showUrl()">B1 show url</button>
+    <button onclick="openwindow()">B2 openwindow</button>
+    <button onclick="startTimer()">B3 startTIMER</button>
+    <button onclick="stopTimer()">b4 stopTimer</button>
+</body>
+<script>
+    let timer = null;
+    let count = 0;
+    function showUrl(){
+        document.getElementById("output").innerText = "current URL;"+location.href;
+
+    }
+    function openwindow(){
+        window.open("https://www.google.com","_blank");
+    }
+    function startTimer(){
+        if (timer !== null) return;
+        timer = setInterval(()=>{
+            count++;
+            document.getElementById("output").innerText="counter:"+count;
+        },1000);
+    }
+    function stopTimer(){
+        clearInterval(timer);
+        timer = null;
+        document.getElementById("output").innerText = "Timer stopped at:"+count;
+
+    }
+</script>
+</html>
+
+
+
+
+
+
+
+<!-- 1. Which object is the global object in browsers?
+A. document
+ B. window
+ C. navigator
+ D. screen
+ Answer: B
+
+2. What does window.open() return?
+A. Boolean
+ B. URL string
+ C. New window reference
+ D. Nothing
+ Answer: C
+
+3. Which method navigates to a new page and adds entry to browser history?
+A. location.replace()
+ B. history.go()
+ C. location.assign()
+ D. history.back()
+ Answer: C
+
+4. Which dialog returns true or false?
+A. alert
+ B. prompt
+ C. confirm
+ D. message
+ Answer: C
+
+5. navigator object gives info about:
+A. Current URL
+ B. Browser & device details
+ C. HTML structure
+ D. Window dimensions
+ Answer: B
+
+6. location.reload() does what?
+A. Opens new tab
+ B. Reloads page
+ C. Closes window
+ D. Goes back in history
+ Answer: B
+
+7. setInterval() executes code:
+A. Only once
+ B. Repeatedly
+ C. Only when window loads
+ D. Only on click
+ Answer: B
+
+8. Which stops a running interval?
+A. stop()
+ B. clearInterval()
+ C. deleteInterval()
+ D. interval.stop()
+ Answer: B
+
+9. What type does setTimeout() return?
+A. Boolean
+ B. Timer ID (number)
+ C. Function
+ D. Object
+ Answer: B
+
+10. location.href gives:
+A. Domain only
+ B. Path only
+ C. Full URL
+ D. Protocol only
+ Answer: C
+
+11. history.back() equal to:
+A. pressing Enter
+ B. pressing Backspace
+ C. clicking browser back button
+ D. refreshing
+ Answer: C
+
+12. Which is true about window.alert()?
+A. Returns a value
+B. Pauses JS execution
+ C. Runs asynchronously
+ D. Opens a new window
+ Answer: B
+
+13. Browser name is available in:
+A. navigator.browserName
+ B. navigator.userAgent
+ C. window.agent
+ D. location.agent
+ Answer: B
+
+14. window.close() works only when:
+A. Window opened by code
+ B. Called from console
+ C. In any tab
+ D. In popup blockers
+ Answer: A
+
+15. Which does NOT exist?
+A. history.forward()
+ B. history.previous()
+ C. history.go()
+ D. history.back()
+ Answer: B
+
+
+ console.log(window === this);
+
+Output: true
+
+2.
+let x = window.prompt("Enter value:");
+console.log(typeof x);
+
+Output: "string"
+
+3.
+console.log(location.protocol);
+
+Output: "http:" or "https:" (depends on site)
+
+4.
+let id = setTimeout(() => console.log("Hi"), 0);
+clearTimeout(id);
+
+Output: (Nothing printed)
+
+5.
+console.log(history.length > 0);
+
+Output: true (mostly)
+
+6.
+console.log(navigator.onLine);
+
+Output: true (if internet connected)
+
+7.
+setInterval(() => console.log("A"), 1000);
+setInterval(() => console.log("B"), 1000);
+
+Output:
+ A
+ B
+ A
+ B
+ ... (every 1 sec)
+
+8.
+console.log(location.pathname.split("/").length);
+
+Output: depends on URL
+
+9.
+console.log(window.innerWidth > 0);
+
+Output: true
+
+10.
+console.log(history.go(0));
+Output: Page reloads (no printed output)
+
+11.
+let x = setInterval(() => {}, 500);
+console.log(typeof x);
+
+Output: "number" (Timer ID)
+
+12.
+console.log(location.href.includes("."));
+
+Output: true
+
+13.
+console.log(navigator.userAgent.length > 0);
+
+Output: true
+
+14.
+console.log(window === window.window);
+
+Output: true
+
+15. (setTimeout inside loop trick)
+for (var i = 1; i <= 3; i++) {
+  setTimeout(() => console.log(i), 100);
+}
+
+Output:
+ 4
+ 4
+ 4
+ (because var hoisted)
+
+
+ -->

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>register</h2>
+   <form id="register">
+    <input type="text" id="regname" placeholder="name" required><br>
+    <input type="email" id="regemail" placeholder="email" required><br>
+    <input type="password" id="regpassword" placeholder="password" required><br>
+    <button type="submit">register</button>
+
+   </form>
+   <hr>
+   <h2>login</h2>
+   <form id="loginform">
+    <input type="email" id="loginemail" placeholder="email" required><br>
+    <input type="password" id="loginpassword" placeholder="password" required><br>
+    <label>
+    <input type="checkbox" id="rememberme">rememberme
+    </label><br>
+    <button type="submit">login</button>
+</form>
+<p id="output"></p>
+</body>
+<script>
+    // register
+    document.getElementById("registerform").addEventListener("submit", function(e){
+       e.preventDefault();
+       let name = document.getElementById("regname").value; 
+       let email = document.getElementById("regemail").value; 
+       let password = document.getElementById("regpassword").value; 
+    //    password hashing simulation 
+    let hashedpassword = btoa(password);
+// read old users
+     let users = JSON.parse(localStorage.getItem("users")) || [];
+    //  push new user
+    users.push({name, email, password:hashedpassword});
+    // save back
+    localStorage.setItem("users", JSON.stringify(users));
+    alert("registered successfully");
+    e.target.reset();
+
+    })
+
+    // ---------login-----------
+    document.getElementById("loginform").addEventListener("submit", function (e) {
+        e.preventDefault();
+        let email = document.getElementById("loginemail").value;
+        let password=document.getElementById("loginpassword").value;
+        let hashedpassword = btoa(password);
+    // get users array
+    let users = JSON.parse(localstorage.getItem("users"))|| [];
+    let user = users.find(u => u.email === email && u.password === hashedpassword);
+     if(!user){
+        document.getElementById("output").innerText = "invalid credentials";
+        return;
+     }
+    
+
+    // generate login token
+    let token = Math.random().toString(36).sunstring(2); 
+    const remember = document.getElementById("rememberme").checked;
+    if (remember){
+        document.cookie = loginToken=${token}; max-age=${7*24*60*60}; path=/;
+         document.getElementById("output").innerText = "Login Success (cookie stored for 7 days)";
+        } else {
+            // Store token in sessionStorage (expires when tab closes)
+            sessionStorage.setItem("loginToken", token);
+            document.getElementById("output").innerText = "Login Success (session active)";
+        }
+
+        e.target.reset();
+    });
+</script>
+      
+
+
+</script>
+</html>
+
+
+<!-- Which storage persists even after the browser is closed and reopened?
+ A) sessionStorage
+ B) localStorage
+ C) Cookie with session attribute
+ D) JavaScript variable
+output:b
+
+Which storage is limited to the lifetime of the page session (tab)?
+ A) localStorage
+ B) sessionStorage
+ C) Cookie with expires
+ D) IndexedDB
+ouput:b
+output:
+Which of these can be sent automatically to the server with every HTTP request?
+ A) localStorage
+ B) sessionStorage
+ C) Cookies
+ D) All of the above
+
+output:cookies
+Which API stores only string key-value pairs (other types must be serialized)?
+ A) localStorage and sessionStorage
+ B) Cookies only
+ C) IndexedDB only
+ D) WebSQL
+ouput:a
+How do you remove a single item from localStorage?
+ A) localStorage.delete(key)
+ B) localStorage.removeItem(key)
+ C) localStorage.clearKey(key)
+ D) delete localStorage.key
+output:b
+
+Which domain attribute controls which domain can access a cookie?
+ A) path
+ B) domain
+ C) secure
+ D) sameSite
+ouput:domain
+
+Which cookie attribute ensures the cookie is sent only over HTTPS?
+ A) HttpOnly
+ B) Secure
+ C) SameSite
+ D) Path
+secure
+
+Which cookie attribute prevents JavaScript (document.cookie) from reading the cookie?
+ A) Secure
+ B) HttpOnly
+ C) SameSite
+ D) Domain
+httponly
+
+What does sessionStorage.length return?
+ A) Number of bytes used
+ B) Number of keys stored in sessionStorage
+ C) Number of characters in the first stored value
+ D) Size limit of sessionStorage
+output:b
+
+Best way to store a JavaScript object in localStorage?
+ A) localStorage.setItem('user', user)
+ B) localStorage['user'] = user
+ C) localStorage.setItem('user', JSON.stringify(user))
+ D) localStorage.save(user)
+output:c
+
+Which is true about SameSite=Lax cookies?
+ A) Sent with all cross-site requests
+ B) Never sent to external sites
+ C) Sent on top-level navigation GET requests but not on cross-site subrequests
+ D) Only sent for same-origin requests
+ouput:c
+
+Which method returns the name of the nth key in localStorage?
+ A) localStorage.key(n)
+ B) localStorage.getKey(n)
+ C) localStorage.nthKey(n)
+ D) localStorage.keys()[n]
+output:c
+
+Which will clear all data in sessionStorage for the current origin?
+ A) sessionStorage.clear()
+
+ B) sessionStorage.removeAll()
+ C) sessionStorage.flush()
+ D) sessionStorage.deleteAll()
+output:a
+
+Which storage is accessible by other tabs/windows with the same origin automatically when changed?
+ A) sessionStorage
+ B) localStorage (via storage event)
+ C) Cookies only
+ D) Neither
+output:a
+
+What is the default path for a cookie if no path is specified?
+ A) / (root)
+ B) Current document path (directory)
+ C) Domain root only
+ D) Browser decides randomly
+output:b
+
+
+
+ -->
+
+ <!-- localStorage.setItem('a','1');
+localStorage.setItem('a', 2);
+console.log(localStorage.getItem('a'));
+
+prints2
+
+sessionStorage.setItem('obj', JSON.stringify({x:1}));
+let o = JSON.parse(sessionStorage.getItem('obj'));
+o.x = 5;
+console.log(JSON.parse(sessionStorage.getItem('obj')).x);
+
+prints1
+
+document.cookie = "name=John; path=/";
+console.log(document.cookie.includes('name=John'));
+
+true -->

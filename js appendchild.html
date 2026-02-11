@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOXES AREA</title>
+</head>
+<body>
+<!-- <button on click="createbox()">create big box</button>
+<div id="container"></div> -->
+<style>
+    body{
+        /* border:5px solid black;
+        width: 600px;
+        height:150px; */
+        text-align: center;
+        margin-top: 10px;
+    }
+    #container{
+        width: 500px;
+        height:500px;
+        border: 1px solid black;
+        display:flex;
+    }
+</style>
+
+    <button onclick="add()">add</button>
+    <button onclick="clearall()">clear all</button>
+    <div id="container"></div>
+    
+     <script>
+        function getRandomColor(){
+            return "#" + Math.floor(Math.random()
+        * 16777215).toString(16);
+        }
+        function add() {
+            let container_ele=document.getElementById("container");
+            let card=document.createElement("div")
+            // card.style.backgroundColor="red";
+            card.style.backgroundColor = 
+            getRandomColor();
+            // card.style.backgroundColor="blue"
+            card.style.height="100px"
+            card.style.width="100px"
+            card.style.margin="1px"
+            container_ele.appendChild(card);
+
+        }
+        function clearall(){
+           document.getElementById("container").innerHTML=""
+        }
+     </script>   
+
+</body>
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let box=
+        document.createElement("div");
+        box.classList.add("red")
+        console.log(box.classList.contains("red"));
+    </script>
+</body>
+</html> -->

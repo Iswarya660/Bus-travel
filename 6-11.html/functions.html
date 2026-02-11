@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>change text</title>
+</head>
+<body>
+    <p id="para">"this is paragraph changing the text"</p>
+    <h1 id="heading">"this is heading"</h1>
+    <h1 id="heading">"this is heading"</h1>
+    <h1 id="heading">"this is heading"</h1>
+    <h1 id="heading">"this is heading"</h1>
+    <h1 id="heading">"this is heading"</h1>
+    <h1 id="hero" class="head"> we are developers</h1>
+</body>
+<script>
+    document.getElementById("para").innerHTML="text change";
+    let paras=document.querySelectorAll("p");
+    paras.forEach(p=> {
+        p.style.color="brown";
+    })
+    // // textContent
+    // let head_elem=document.getElementById("heading")
+    // head_elem.innerText="logic is not same for all.."
+    // console.log("heading element:",head_elem)
+// getElementByTagName
+let head_elem=document.getElementsByTagName("h1")
+console.log(head_elem)
+head_elem[0]="change heading"
+
+for(let i=0;i<=4;i++){
+     head_elem[i].innerText="logic is not same for programmers.."
+ }
+console.log("heading_elem:",head_elem)
+// getElementByClassName
+let hello_elem=document.getElementsByClassName("head")
+console.log(hello_elem)
+for(let i=0;i<=3;i++){
+    hello_elem[i].innerText="hello aishwarya..."
+}
+
+console.log("class_elem:",hello_elem)
+
+</script>
+</html>

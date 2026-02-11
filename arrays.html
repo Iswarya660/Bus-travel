@@ -1,0 +1,47 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <p id="demo"></p>
+    <input id="myinput">
+    <button onclick="add()">add</button>
+    <button onclick="remove()">remove</button>
+    <button onclick="unshift()">unshift</button>
+    <button onclick="shift()">shift</button>
+    <button onclick="splice()">splice</button>
+ </body>
+ <script>
+ let arr=["aishu", "chinni", "lasya","abhi"]
+
+ function add(){
+    arr.push(myinput.value);
+    // demo.innertext=arr;
+    myinput.value="anji"
+ }
+function remove(){
+    arr.pop(myinput.value);
+    myinput.value="lasya"
+
+ }
+ function unshift(){
+    arr.unshift(myinput.value);
+    myinput.value="king"
+ }
+function shift(){
+    arr.shift(myinput.value);
+    myinput.value="aishu"
+}
+function splice(){
+    arr.splice(myinput.value);
+    myinput.value="chinni"
+}
+// let arr1=["rose", "jasmin", "lilly"]
+// let arr2=["lotus", "crysnthimum", "goldenflower"]
+// let concateArray=a.concat(b);
+// console.log("concatedArray",:"concateArray")
+ </script>
+ </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const body = document.body;
+
+// const btn = document.createElement("button");
+// btn.textContent = "0";
+
+
+
+// let count = 0;
+
+// btn.addEventListener("click", () => {
+//     count++;
+//     btn.textContent = count;
+// });
+
+// body.appendChild(btn);
+
+// const p = document.createElement("p")
+// p.innerHTML = "press any key...";
+// document.body.append(p);
+
+// document.addEventListener("keydown", (event)=>{
+//     console.log(event);
+//     p.textContent = "key pressed:"+event.key;
+// })
+
+// const p = document.createElement("p")
+// btn.innerHTML = "hello"
+// document.body.append(p)
+// document.addEventListener("click",()=>{
+//     console.log("event")
+//     p.textContent = "addeventlistener"
+// })
+
+setTimeout(() => {
+    console.log("hello")
+    
+},2000);
+
+function greet(){
+    console.log("hi")
+}
+setTimeout(greet,8000);
+
+let interval = setInterval(()=>{
+    console.log("hi")
+
+},2000)
+clearInterval("interval")
+
+let timer = setTimeout(()=>{
+    console.log("lllll")
+},3000)
+clearTimeout("timer")
+    </script>
+</body>
+</html>

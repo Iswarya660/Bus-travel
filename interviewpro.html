@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Bank App</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+/* 🔴 TOP MENU */
+.topbar{
+    background:#b30000;
+    padding:15px;
+    text-align:center;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.menu{
+    background:#d32f2f;
+    padding:10px;
+    text-align:center;
+}
+.menu span{
+    color:white;
+    margin:0 15px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+}
+.menu span:hover{
+    text-decoration:underline;
+}
+
+/* 🔵 SECTION BOX */
+.page{
+    display:none;
+    width:90%;
+    max-width:500px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px #aaa;
+}
+
+/* 🔥 Donor & hospital cards */
+.card{
+    background:#ffcccc;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:18px;
+    font-weight:bold;
+    border-left:5px solid #b30000;
+}
+
+/* 🩸 Images */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+.gallery img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:10px;
+    border:2px solid #b30000; 
+}
+
+/* ORDER SUCCESS POPUP */
+.popup{
+    position:fixed;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:25px;
+    width:280px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    border-radius:10px;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+    display:none;
+    color:green;
+}
+.bg-box{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+    box-shadow:0 0 8px #aaa;
+}
+
+.bg-box h3{
+    margin:0 0 10px;
+    font-size:22px;
+    color:#0d47a1;
+}
+
+.bg-box p{
+    font-size:16px;
+    color:#333;
+    line-height:1.4;
+}
+
+.bg-box button{
+    margin-top:10px;
+    padding:10px 15px;
+    font-size:16px;
+    background:#d32f2f;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.bg-box button:hover{
+    background:#b71c1c;
+}
+.hide {
+    display: none !important;
+}
+
+
+
+</style>
+</head>
+<body>
+
+<div class="topbar">Blood Bank App</div>
+
+<div class="menu">
+    <span onclick="show('home')">Home</span>
+    <span onclick="show('donors')">Donors</span>
+    <!-- <span onclick="show('images')">Images</span> -->
+    <span onclick="show('hospitals')">Hospitals</span>
+    <span onclick="show('groups')">Groups</span>
+    <span onclick="show('order')">Order</span>
+</div>
+<!-- 🔍 GLOBAL SEARCH BAR -->
+<div style="text-align:center; padding:10px; background:#ffe5e5;">
+    <input id="globalSearch"
+           onkeyup="globalSearchFilter()"
+           placeholder="Search anything... (A+, Ramesh, Hospital, O+)"
+           style="padding:10px; width:90%; border:2px solid #b30000; border-radius:8px;">
+</div>
+"
+
+<!-- HOME -->
+<div id="home" class="page" style="display:block;">
+    <h2>Welcome to Blood Bank</h2>
+    <div class="card">🩸 Why Donate Blood? — To save lives!</div>
+    <div class="card">❤️ Who Can Donate? — 18–60 years</div>
+    <div class="card">💉 Benefits — Free health checkup</div>
+</div>
+
+<!-- DONORS -->
+<div id="donors" class="page">
+    <h2>Donor List</h2>
+    <div class="card">Ramesh — A+</div>
+    <div class="card">Suresh — O+</div>
+    <div class="card">Mahesh — B+</div>
+    <div class="card">Aishwarya — AB+</div>
+</div>
+
+<!-- IMAGES -->
+<!-- <div id="images" class="page">
+    <h2>Blood Donation Images</h2>
+    <div class="gallery">
+        <img src="https://i.imgur.com/vO4cI9e.jpg">
+        <img src="https://i.imgur.com/vj7Pp5p.jpg">
+        <img src="https://i.imgur.com/5a8F6jU.jpg">
+        <img src="https://i.imgur.com/XgQ1D9V.jpg">
+        <img src="https://i.imgur.com/7T9vU4g.jpg">
+        <img src="https://i.imgur.com/8vHcTbc.jpg">
+    </div>
+</div>  -->
+
+<!-- HOSPITALS -->
+<div id="hospitals" class="page">
+    <h2>Hospitals</h2>
+
+    <div class="card">
+        City Hospital<br>
+        MG Road<br>
+        Needed: A+<br>
+        <button onclick="alert('Contact Blood Bank: 9123456780')">Request</button>
+    </div>
+
+    <div class="card">
+        Green Valley Hospital<br>
+        Park Street<br>
+        Needed: B+<br>
+        <button onclick="alert('Contact Blood Bank: 9550096289')">Request</button>
+    </div>
+
+    <div class="card">
+        Sunshine Hospital<br>
+        Jubilee Hills<br>
+        Needed: O+<br>
+        <button onclick="alert('Contact Blood Bank: 9988776655')">Request</button>
+    </div>
+</div>
+
+<!-- GROUPS -->
+<div id="groups" class="page">
+    <h2>Blood Groups</h2>
+    <div class="card">A+ — Hyderabad MG Road</div>
+    <div class="card">B+ — Jubilee Hills</div>
+    <div class="card">O+ — Secunderabad</div>
+    <div class="card">AB+ — KPHB</div>
+</div>
+
+<!-- ORDER -->
+<div id="order" class="page">
+    <h2>Order Blood</h2>
+
+    <label>Blood Group</label><br>
+    <select id="bg" style="padding:10px; width:95%; margin:10px 0;">
+        <option value="">Select</option>
+        <option>A+</option><option>B+</option><option>O+</option>
+        <option>AB+</option><option>O-</option><option>AB-</option>
+    </select>
+
+    <input id="hname" placeholder="Hospital Name" style="padding:10px; width:95%; margin:10px 0;">
+    <input id="haddr" placeholder="Hospital Address" style="padding:10px; width:95%; margin:10px 0;">
+    <input id="hphone" placeholder="Contact Number" style="padding:10px; width:95%; margin:10px 0;">
+
+    <button onclick="placeOrder()" style="padding:12px; background:red; color:white; border:none; width:100%; font-size:18px; border-radius:8px;">
+        Place Order
+    </button>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    Order Successful! <br><br>
+    <button onclick="closePop()" style="padding:8px 20px; background:red; color:white; border:none;">OK</button>
+</div>
+<!-- GROUPS SECTION UPDATED -->
+<div id="groupdetails" class="page">
+    <h2 style="text-align:center;">Blood Groups & Compatibility</h2>
+
+    <div class="bg-box">
+        <h3>A+</h3>
+        <p>
+            ✔ Can receive: A+, A-, O+, O- <br>
+            ✔ Can donate: A+, AB+ <br>
+            Cannot donate to: O+, O-, B+, B-
+        </p>
+        <button onclick="orderBG('A+')">Order A+</button>
+    </div>
+
+    <div class="bg-box">
+        <h3>B+</h3>
+        <p>
+            ✔ Can receive: B+, B-, O+, O- <br>
+            ✔ Can donate: B+, AB+ <br>
+            Cannot donate to: A+, A-, O-, AB-
+        </p>
+        <button onclick="orderBG('B+')">Order B+</button>
+    </div>
+
+    <div class="bg-box">
+        <h3>O+</h3>
+        <p>
+            ✔ Can receive: O+, O- <br>
+            ✔ Universal Donor for: A+, B+, AB+, O+ <br>
+            Cannot donate to: A-, B-, O-, AB-
+        </p>
+        <button onclick="orderBG('O+')">Order O+</button>
+    </div>
+
+    <div class="bg-box">
+        <h3>AB+</h3>
+        <p>
+            ✔ Universal receiver: Can receive ALL groups <br>
+            ✔ Can donate: AB+ only <br>
+             Very rare blood group
+        </p>
+        <button onclick="orderBG('AB+')">Order AB+</button>
+    </div>
+
+    <div class="bg-box">
+        <h3>O-</h3>
+        <p>
+            ✔ Universal donor for ALL groups <br>
+            ✔ Can receive: O- only <br>
+            Used in emergencies
+        </p>
+        <button onclick="orderBG('O-')">Order O-</button>
+    </div>
+
+    <div class="bg-box">
+        <h3>AB-</h3>
+        <p>
+            ✔ Can receive: AB-, A-, B-, O- <br>
+            ✔ Can donate: AB-, AB+ <br>
+            Second rarest blood group
+        </p>
+        <button onclick="orderBG('AB-')">Order AB-</button>
+    </div>
+</div>
+<input id="donorName" placeholder="Donor Name">
+<input id="donorBG" placeholder="Blood Group">
+<button onclick="addDonor()">Donate Blood</button>
+
+
+
+<script>
+
+function show(id){
+    document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+
+function placeOrder(){
+    let bg = document.getElementById("bg").value;
+    let name = document.getElementById("hname").value;
+    let addr = document.getElementById("haddr").value;
+    let phone = document.getElementById("hphone").value;
+
+    if(!bg || !name || !addr || !phone){
+        alert("Fill all fields!");
+        return;
+    }
+
+    document.getElementById("popup").style.display="block";
+}
+
+function closePop(){
+    document.getElementById("popup").style.display="none";
+}
+function orderBG(group){
+    document.getElementById("popup").innerHTML = `
+        ${group} Blood Order Successful! 🎉 <br><br>
+        <button onclick="closePop()" style="padding:10px 20px; background:red; color:white; border:none; border-radius:5px;">
+            OK
+        </button>
+    `;
+    document.getElementById("popup").style.display = "block";
+}
+function globalSearchFilter(){
+    let text = document.getElementById("globalSearch").value.toLowerCase();
+
+    show("gropus");
+
+groupCards.forEach(card => {
+        let content = card.innerText.toLowerCase();
+        if(content.includes(text)){
+            card.classList.remove("hide");
+        }else{
+            card.classList.add("hide")
+        }
+    });
+    if(text.trim() === ""){
+        groupCards.foreach(card => card.classList.remove("hide"));
+    }
+}
+
+        // images special case
+    //     if (item.tagName === "IMG") {
+    //         if (text === "" || "image".includes(text)) {
+    //             item.classList.remove("hide");
+    //         }
+    //     }
+    // });
+
+    // If search is empty → show everything again
+//     if(text.trim() === ""){
+//         allItems.forEach(i => i.classList.remove("hide"));
+//     }
+// }
+function addDonor(){
+    let name = document.getElementById("donorName").value;
+    let bg = document.getElementById("donorBG").value;
+
+    if(!name || !bg){
+        alert("Name and Blood Group required");
+        return;
+    }
+
+    let donorDiv = document.createElement("div");
+    donorDiv.className = "card";
+    donorDiv.innerText = `${name} — ${bg}`;
+
+    document.getElementById("donors").appendChild(donorDiv);
+
+    alert("Donor added successfully!");
+
+    document.getElementById("donorName").value = "";
+    document.getElementById("donorBG").value = "";
+}
+
+
+
+
+</script>
+
+</body>
+</html>

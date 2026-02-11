@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>EVENT LISTENERS</h1>
+    <input type="text" placeholder="search your products"/>
+    <input type="text" placeholder="enter a name"/>
+    <input type="text" placeholder="email"/>
+</body>
+<script>
+    let input_elem=document.getElementsByTagName("input")
+    input_elem[2].addEventListener("focus",function(k){
+        console.log("blur event is triggered k.target.value")
+    })
+
+
+
+    input_elem[1].addEventListener("blur",function(e){
+        console.log(e.target.value)
+    })
+    input_elem[0].addEventListener("keypress",function(){
+        console.log("event is listening...")
+    })
+    // keyup keydown keypress
+</script>
+</html>

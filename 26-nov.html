@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Directory</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f2f2f2;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: blue;
+      color: white;
+      border: none;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 0 8px #ccc;
+      width: 350px;
+    }
+
+    .skill {
+      display: inline-block;
+      background: gold;
+      padding: 4px 8px;
+      border-radius: 5px;
+      margin: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Student Dicenctory</h2>
+
+  <button onclick="showStudents()">Show Students</button>
+
+  <div id="students"></div>  <!-- Students appear here -->
+
+  <script>
+    const students = [
+      {
+        name: "asritha",
+        age: 19,
+        marks: 88,
+        skills: ["JavaScript", "HTML", "CSS"],
+        address: { city: "Hyderabad", pincode: 500072 }
+      },
+      {
+        name: "Ram",
+        age: 20,
+        marks: 92,
+        skills: ["Python", "Django", "SQL"],
+        address: { city: "Bangalore", pincode: 560001 }
+      },
+      {
+        name: "Saryu",
+        age: 21,
+        marks: 78,
+        skills: ["Java", "Spring", "Git"],
+        address: { city: "Chennai", pincode: 600044 }
+      }
+    ];
+
+    function showStudents() {
+      const container = document.getElementById("students");
+      container.innerHTML = ""; // clear previous data
+
+      // loop through array of objects
+      for (let student of students) {
+        
+        // create card div
+        let card = document.createElement("div");
+        card.className = "card";
+
+        // student info
+        card.innerHTML = `
+          <h3>${student.name}</h3>
+          <p><b>Age:</b> ${student.age}</p>
+          <p><b>Marks:</b> ${student.marks}</p>
+          <p><b>City:</b> ${student.address.city}</p>
+          <p><b>Pincode:</b> ${student.address.pincode}</p>
+          <b>Skills:</b>
+          <div id="skill-box"></div>
+        `;
+
+        // add skills dynamically
+        let skillBox = document.createElement("div");
+        student.skills.forEach(skill => {
+          let span = document.createElement("span");
+          span.className = "skill";
+          span.textContent = skill;
+          skillBox.appendChild(span);
+        });
+
+        card.appendChild(skillBox);  
+        container.appendChild(card);
+      }
+    }
+  </script>
+
+</body>
+</html>
+<!-- 1. Which creates an object?
+A. let obj = {}
+ B. let obj = new Object()
+ C. Both
+ D. None
+ Answer: C
+
+2. How to access object property?
+A. obj.key
+ B. obj["key"]
+ C. Both
+ Answer: C
+
+3. What is delete obj.a used for?
+A. Deletes variable
+ B. Deletes object property
+ C. Removes object
+ Answer: B
+
+4. What is returned by Object.keys(obj)?
+A. Values
+ B. Keys
+ C. Key-value pairs
+ Answer: B
+
+5. What is returned by Object.values(obj)?
+A. Keys
+ B. Values
+ C. Functions only
+  Answer: B
+
+6. for...in loop gives —
+A. Values
+ B. Keys
+ C. Index
+  Answer: B
+
+7. Can objects contain functions?
+A. Yes
+ B. No
+  Answer: A
+
+8. What does this refer inside object method?
+A. Window
+ B. Parent object
+ C. Current object
+  Answer: C
+
+9. Which creates an object with prototype?
+A. Object.create()
+ Answer: A
+
+10. How to prevent changes to object?
+A. Object.lock
+ B. Object.freeze
+ Answer: B
+
+11. What is destructuring?
+A. Destroy object
+ B. Extract properties
+ Answer: B
+
+12. Spread operator in objects is used for —
+A. Copy
+ B. Merge
+ C. Clone
+ D. All of the above
+ Answer: D
+
+13. obj.hasOwnProperty("a") returns —
+A. true/false
+ B. undefined
+ Answer: A
+
+14. Which loops object values?
+A. for
+ B. for of + Object.values
+ C. for in
+ Answer: B
+
+15. JSON stands for —
+A. Java Syntax Notation
+ B. JavaScript Object Notation
+ Answer: B
+
+Output Based Questions (Objects, Nested, Methods)
+
+1.
+let obj = {a:10, b:20};
+console.log(obj.a + obj.b);
+
+Output 30
+
+2.
+let obj = {x:1};
+obj.y = 2;
+console.log(obj);
+
+Output  {x:1, y:2}
+
+3.
+let obj = {a:1, a:2};
+console.log(obj.a);
+
+Output  2 (duplicate key overwritten)
+
+4.
+let user = {
+ name:"Ram",
+  greet(){ return "Hi " + this.name }
+}; 
+console.log(user.greet());
+
+Output  Hi Ram
+
+5.
+let obj = {a:1, b:2};
+console.log("a" in obj);
+
+Output true
+
+6. (for…in)
+let obj = {x:10, y:20, z:30};
+for(let k in obj){
+  console.log(k);
+}
+
+Output  x y z
+
+7.
+let obj = {x:10, y:20};
+console.log(Object.keys(obj).length);
+
+Output  2
+
+8.
+let obj = {x:10, y:20};
+console.log(Object.values(obj)[1]);
+
+Output  20
+
+9. Nested object
+let user = {
+  name:"A",
+  address:{ city:"Hyd", pin:500001 }
+};
+console.log(user.address.city);
+
+Output  Hyd
+
+10. Nested Array of Objects
+let arr = [
+  {id:1}, 
+  {id:2}
+];
+console.log(arr[1].id);
+
+Output  2
+
+11. Array inside Object
+let obj = {
+  nums:[10,20,30]
+};
+console.log(obj.nums[2]);
+
+Output  30
+
+12. Objects inside arrays with loop
+let arr = [{x:1}, {x:2}, {x:3}];
+let sum = 0;
+for(let item of arr){
+  sum += item.x;
+}
+console.log(sum);
+
+Output  6
+
+13. (delete)
+let obj = {a:1, b:2};
+delete obj.b;
+console.log(obj.b);
+
+Output  undefined
+
+14. Spread
+let a = {x:1};
+let b = {...a, y:2};
+console.log(b);
+
+Output {x:1, y:2}
+
+15. Freeze
+let obj = {x:10};
+Object.freeze(obj);
+obj.x = 100;
+console.log(obj.x);
+
+Output 10
+
+16. Function inside object
+let o = {
+  val:5,
+  inc(){ this.val++ }
+};
+o.inc();
+console.log(o.val);
+
+Output  6
+
+17.
+let obj = {a:1};
+let c = obj;
+c.a = 50;
+console.log(obj.a);
+
+Output 50 
+
+18.
+let obj = {a:{b:2}};
+console.log(obj.a.b);
+
+Output 2
+
+19.
+let obj = {a:[{b:10}]};
+console.log(obj.a[0].b);
+
+Output 10
+
+20. Challenging
+let obj = {
+  a:10,
+  b:{c:20},
+d:[{e:30}]
+};
+console.log(obj.b.c + obj.d[0].e);
+
+Output 50 -->

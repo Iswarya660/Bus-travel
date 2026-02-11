@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .heading{
+        color:red;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: large;
+        font-style: italic;
+        background-color:gold;
+    }
+    #myimg{
+        width: 300px;
+        /* height: 150px; */
+        display: none; 
+
+    }
+</style>
+<body>
+    <h1>we are applying headding styles</h1>
+    <button onclick="addStyles()">addStyles</button>
+    <button onclick="removeStyles()">removeStyles</button>
+    <br>
+    <button onclick="addimage()">addimage</button>
+    <button onclick="removeimage()">removeimage</button>
+    <br>
+    <button  onclick="toggleimage()">toggleimage</button>
+    <button onclick="showimage()">showimage</button>
+<img id="myimg" src="https://wallpapers.com/images/hd/radha-krishna-serial-green-jocd2edm63uu1v4n.jpg" alt="radha krishna">
+</body>
+<script>
+    function addStyles(){
+        let head_ele=document.getElementsByTagName("h1")
+        head_ele[0].classList.add("heading")
+        // head_ele[0].setAttribute("class","heading")
+
+    }
+    function removeStyles(){
+        let head_ele=document.getElementsByTagName("h1")
+        head_ele[0].classList.remove("heading")
+        
+    }
+    function addimage(){
+        let image_ele=document.getElementById("myimg");
+        image_ele.src="https://wallpapers.com/images/hd/radha-krishna-serial-green-jocd2edm63uu1v4n.jpg";
+        image_ele.style.display="block";
+    }
+    function removeimage(){
+        let image_ele=document.getElementById("myimg");
+        image_ele.style.display="none";
+    }
+    
+    function toggleimage() {
+    let image_ele = document.getElementById("myimg");
+    let current = window.getComputedStyle(image_ele).display;
+
+    if (current === "none") {
+        image_ele.style.display = "block";
+    } else {
+        image_ele.style.display = "none";
+    }
+}
+
+
+    
+    function showimage(){
+        let image_ele=document.getElementById("myimg");
+        image_ele.style.display = "block";
+    }
+
+</script>
+</html>

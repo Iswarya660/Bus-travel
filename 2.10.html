@@ -1,0 +1,204 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BusTraveller — Where Every Bus Ride Feels Magical</title>
+  <meta name="description" content="BusTraveller — Seamless bus booking, curated temple & coastal tours, real-time tracking and comfort-first journeys." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">BT</div>
+        <div>
+          <div class="site-name">BusTraveller</div>
+          <div class="muted small">Where Every Bus Ride Feels Magical</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#tour">TOUR</a>
+        <a href="#package">PACKAGE</a>
+        <a href="#contact">CONTACT</a>
+        <a href="#book" class="pill">BOOK TRIP</a>
+      </nav>
+
+      <div class="cta">
+        <button class="btn secondary">+91 12345 67890</button>
+        <button class="btn">Book A Trip</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home" role="region" aria-label="hero">
+      <div>
+        <h1>Bus Your Travel Journey</h1>
+        <p class="lead">Effortless planning and comfortable rides — where every bus ride feels magical. Book a trip now and explore sacred temples, coastal wonders, and historic landmarks.</p>
+
+        <form class="search" role="search" aria-label="search trips" onsubmit="event.preventDefault();alert('Search submitted (demo)')">
+          <input type="text" placeholder="From — e.g. Agra" aria-label="from" />
+          <input type="text" placeholder="To — e.g. Dehradun" aria-label="to" />
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="stats">
+          <div class="stat-card">
+            <strong>10+</strong>
+            <div class="muted">Years Experience</div>
+          </div>
+          <div class="stat-card">
+            <strong>12k</strong>
+            <div class="muted">Happy Clients</div>
+          </div>
+          <div class="stat-card">
+            <strong>4.8</strong>
+            <div class="muted">Overall Ratings</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-aside" aria-hidden="false">
+        <div class="aside-head">
+          <div>
+            <div class="muted">Popular Destination</div>
+            <h3>Discover The Most Loved Destinations</h3>
+          </div>
+          <div class="rating">⭐ <span class="rating-num">4.7+</span></div>
+        </div>
+
+        <div class="aside-list">
+          <div class="aside-item">
+            <div class="thumb-sm" style="background-image:url('https://source.unsplash.com/collection/190727/1600x900')"></div>
+            <div>
+              <div class="muted bold">Badrinath Temple</div>
+              <div class="muted small">Badrinath, Uttarakhand</div>
+            </div>
+          </div>
+
+          <div class="aside-item">
+            <div class="thumb-sm" style="background-image:url('https://source.unsplash.com/collection/190728/1600x900')"></div>
+            <div>
+              <div class="muted bold">Jagannath Temple</div>
+              <div class="muted small">Puri, Odisha</div>
+            </div>
+          </div>
+
+          <div class="aside-item">
+            <div class="thumb-sm" style="background-image:url('https://source.unsplash.com/collection/190726/1600x900')"></div>
+            <div>
+              <div class="muted bold">Neem Karoli Temple</div>
+              <div class="muted small">Dehradun, Uttarakhand</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="section" id="tour">
+      <h2>Popular Destinations</h2>
+      <p class="muted sub">Discover peace, culture, and devotion with our temple bus travels.</p>
+
+      <div class="grid" role="list">
+        <article class="card" role="listitem">
+          <div class="thumb" style="background-image:url('https://source.unsplash.com/800x600/?temple,india')"></div>
+          <h3>Sacred Calm at Badrinath Temple</h3>
+          <p class="muted">Badrinath, Uttarakhand, India — <strong>4.7</strong></p>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="thumb" style="background-image:url('https://source.unsplash.com/800x600/?puri,temple')"></div>
+          <h3>Divine Majesty at Jagannath Temple</h3>
+          <p class="muted">Puri, Odisha, India — <strong>4.8</strong></p>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="thumb" style="background-image:url('https://source.unsplash.com/800x600/?dehradun,temple')"></div>
+          <h3>Spiritual Serenity at Neem Karoli Temple</h3>
+          <p class="muted">Dehradun, India — <strong>4.5</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="about">
+      <h2>Bus Travel, The Easy Way!</h2>
+      <p class="muted sub">Effortless planning for your next adventure</p>
+
+      <div class="features" style="margin-top:12px">
+        <div class="feature">
+          <h4>Seamless Booking Process</h4>
+          <p class="muted">From booking tickets to tracking your bus in real-time, everything is just a click away.</p>
+        </div>
+        <div class="feature">
+          <h4>Tailored Itineraries</h4>
+          <p class="muted">Customized plans — preferred timings, budgets, and seat choices for your comfort.</p>
+        </div>
+        <div class="feature">
+          <h4>Expert Local Insights</h4>
+          <p class="muted">Local travel hacks and boarding tips provided by people who know the roads.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE -->
+    <section class="section showcase" aria-label="showcase">
+      <div class="text">
+        <h2>Ignite Your Wanderlust with Every Bus Ride</h2>
+        <p class="muted">Traveling by bus offers comfort and stunning views on your way to amazing destinations. With spacious seats and air conditioning, you can relax and enjoy the ride.</p>
+        <p class="muted">Whether it’s a short trip or a long adventure, sit back and enjoy the journey.</p>
+
+        <div style="margin-top:12px">
+          <button class="btn">BOOK A Bus Now</button>
+        </div>
+      </div>
+
+      <div class="image" role="img" aria-label="scenic bus route image">
+        <div style="text-align:center">
+          <svg width="96" height="96" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 13V6a2 2 0 0 1 2-2h11v12H5a2 2 0 0 1-2-2Z" stroke="#9fbde8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M16 8h2.5a1.5 1.5 0 0 1 0 3H16" stroke="#9fbde8" stroke-width="1.2" stroke-linecap="round"></path>
+            <circle cx="7.5" cy="17.2" r="1.6" stroke="#9fbde8" stroke-width="1.2"></circle>
+            <circle cx="16.5" cy="17.2" r="1.6" stroke="#9fbde8" stroke-width="1.2"></circle>
+          </svg>
+          <div class="muted" style="margin-top:8px">Witness stunning landscapes from the comfort of your bus seat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact">
+      <div>
+        <div class="site-name">BusTraveller</div>
+        <div class="muted">Explore the world with ease and excitement through our all-in-one bus travel platform.</div>
+        <div class="muted small" style="margin-top:8px">info@BusTraveller • Agra, India</div>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-links">
+          <a class="muted" href="#">Home</a>
+          <a class="muted" href="#">Bus</a>
+          <a class="muted" href="#">Hotels</a>
+          <a class="muted" href="#">Cruise</a>
+        </div>
+
+        <div class="subscribe">
+          <input type="email" placeholder="Enter your email" aria-label="subscribe email" />
+          <button class="btn">Subscribe</button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="copyright">Copyright © 2025 Code Prashtt. All rights reserved. Distributed by ThemeWagon</div>
+
+  </div>
+
+</body>
+</html>
+

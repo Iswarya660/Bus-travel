@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Demo</title>
+</head>
+<body>
+
+    <button class="btn" onclick="loadUsers()">Load Users</button>
+    <p id="loader"></p>
+
+    <div id="users"></div>
+
+<script>
+
+function loadUsers() {
+    document.getElementById("loader").textContent = "Loading users...";
+
+    fetch("https://jsonplaceholder.typicode.com/users")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("loader").textContent = "";
+            displayUsers(data);
+        })
+        .catch(error => {
+            document.getElementById("loader").textContent = "Error loading data";
+        });
+}
+
+function displayUsers(users) {
+    const container = document.getElementById("users");
+    container.innerHTML = "";   
+
+    users.forEach(user => {   
+        let card = document.createElement("div");
+        card.className = "user-card";
+
+        card.innerHTML = `
+            <h3>${user.name}</h3>
+            <p><b>Email:</b> ${user.email}</p>
+            <p><b>City:</b> ${user.address.city}</p>
+            <p><b>Phone:</b> ${user.phone}</p>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+</script>
+
+</body>
+</html>

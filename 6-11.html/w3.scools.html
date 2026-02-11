@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slideshow with Text Overlay</title>
+<style>
+  .slides {
+    display: none;          /* hide initially */
+    position: relative;     /* for overlay */
+    text-align: center;
+  }
+
+  .slides img {
+    width: 800px;
+    height: 400px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* text overlay */
+  .slides h2, .slides h3 {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    margin: 0;
+  }
+
+  .slides h2 {
+    bottom: 40px;       /* top of image */
+    font-size: 28px;
+  }
+
+  .slides h3 {
+    bottom: 20px;    /* bottom of image */
+    font-size: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="child-2">
+  <div class="slides">
+    <img src="https://www.w3schools.com/w3images/la.jpg">
+    <h2>Los Angeles</h2>
+    <h3>We had the best time playing at Venice Beach!</h3>
+  </div>
+
+  <div class="slides">
+    <img src="https://www.w3schools.com/w3images/ny.jpg">
+    <h2>New York</h2>
+    <h3>The city that never sleeps!</h3>
+  </div>
+
+  <div class="slides">
+    <img src="https://www.w3schools.com/w3images/chicago.jpg">
+    <h2>Chicago</h2>
+    <h3>Thank you, Chicago - A night we won't forget</h3>
+  </div>
+</div>
+
+<script>
+let slideIndex = 0;
+
+function showSlides() {
+    let slides = document.getElementsByClassName("slides");
+
+    // hide all slides
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+
+    // show current slide
+    slides[slideIndex].style.display = "block";
+
+    // move to next index
+    slideIndex = (slideIndex + 1) % slides.length;
+
+    // repeat after 3 seconds
+    setTimeout(showSlides, 3000);
+}
+
+// start slideshow automatically
+showSlides();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Student Manager</h2>
+    <div class="box">
+        <input type="text" id="name" placeholder="Enter Name"/>
+        <input type="number" id="age" placeholder="enter age"/>
+        <input type="number" id="marks" placeholder="enter marks"/>
+        <button onclick="createStudent()">Create student</button>
+        <br>
+        <button onclick="updatemarks()">updatemarks</button>
+        <br>
+        <button onclick="delete()">delete</button>
+        <br>
+        <button onclick="showkeys()">showkeys</button>
+        <button onclick="showvalues()">showvalues</button>
+        <button onclick="showEntries()">showEntries</button>
+    </div>
+    <h3 id="output"></h3>
+
+<script>
+    function createStudent(){
+        let student = {};
+        student.name = document.getElementById("name").value;
+        student["age"] = document.getElementById("age").value;
+        student.marks = document.getElementById("marks").value;
+        document.getElementById("output").innerHTML ="name:${student.name}<br> age:${student.age}<br> marks:${student.marks}";
+    }
+    function updatemarks(){
+        student.marks = Math.ceil(Math.random()*100);
+             dispaly();
+    }
+    function dispaly(){
+        document.getElementById("output").innerHTML = "Name:${student.name} <br> age:${student.age} <br> marks:${students.marks}";
+
+    }
+    function deletemarks(){
+        delete student.marks;
+        dispaly();
+    }
+    function dispaly(){
+        document.getElementById("output").innerHTML = "Name:${student.name} <br> age:${student.age} <br> marks:${studnet.marks}";
+    }
+    function showkeys(){
+        document.getElementById("output").innerHTML= "keys:" + object.keys(student);
+    }
+    function showvalues(){
+        Document.getElementById("output").innerHTML = "values" + object.values(student);
+    }
+    function showEntries(){
+        document.getElementById("ouput").innerHTML = "Entries" + object.Entries(student);
+    JSON.stringify(object.Entries(student));
+    }
+    function dispaly(){
+        document.getElementById("output").innerHTML= "Name:${student.name} <br> age:${student.age} <br> marks:${student.marks}";
+    }
+</script>
+</body>
+</html>

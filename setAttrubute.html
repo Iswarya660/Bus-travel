@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>webpage</title>
+</head>
+<style>
+    .heading{
+        color:aqua;
+        font-style: italic;
+        font-size: medium;
+        background-color: blueviolet;
+    }
+</style>
+<body>
+    <h1>we are creating classList</h1>
+    <button onclick="styles()">styles</button>
+    <button onclick="addStyles()">addStyles</button>
+    <button onclick="removeStyles()">removeStyles</button>
+</body>
+<script>
+    function addStyles(){
+        let head_ele=document.getElementsByTagName("h1")
+         head_ele[0].classList.add("heading")
+        // head_ele[0].setAttribute("id","heading")
+        // head_ele[0].setAttribute("class","heading")
+    }
+    function removeStyles(){
+    let head_ele=document.getElementsByTagName("h1")
+       head_ele[0].classList.remove("heading")
+
+
+     }
+     function styles(){
+        console.log("trigger")
+        document.getElementsByTagName("h1")
+        [0].classList.toggle("heading")
+     }
+</script>
+</html>
+
+
+<!-- Q1. document.createElement("div") returns?
+ a) A string
+ b) A new DOM element
+ c) An HTMLCollection
+ d) A NodeList
+ Answer: b
+Q2. Which method inserts an element inside another element as the last child?
+ a) appendChild()
+ b) createElement()
+ c) removeChild()
+ d) querySelector()
+ Answer: a
+Q3. element.append("Hello") can append:
+ a) Only elements
+ b) Only strings
+ c) Both strings and elements
+ d) None
+ Answer: c
+Q4. To remove an element from DOM we use:
+ a) createElement()
+ b) append()
+ c) removeChild()
+ d) setAttribute()
+ Answer: c
+Q5. Which adds a class to an element?
+ a) element.className = ""
+ b) element.classList.add("active")
+ c) element.addClass()
+ d) element.add("active")
+ Answer: b
+Q6. Toggle class means?
+ a) Always add class
+ b) Always remove class
+ c) Add if not present, remove if present
+ d) Nothing
+ Answer: c
+Q7. setAttribute("src","url") is used for?
+ a) Div
+ b) img tag
+ c) span
+ d) Anything
+ Answer: b
+Q8. img.src = "photo.png" is equal to:
+ a) setAttribute("src","photo.png")
+ b) removeAttribute("src")
+ c) classList.add("photo.png")
+ d) None
+ Answer: a
+Q9. ele.id = "box" modifies?
+ a) tag name
+ b) id attribute
+ c) class
+ d) style
+ Answer: b
+Q10. Which method allows multiple nodes in one call?
+ a) appendChild()
+ b) append()
+ c) removeChild()
+ d) createElement()
+ Answer: b -->
+
+
+
+
+<!-- let div = document.createElement("div");
+console.log(div.tagName);
+
+Output: "DIV"
+
+Q2
+let p = document.createElement("p");
+p.append("Hello", " World");
+console.log(p.innerText);
+
+Output: Hello World
+
+Q3
+let div = document.createElement("div");
+div.classList.add("red");
+div.classList.add("blue");
+div.classList.remove("red");
+console.log(div.className);
+
+Output: "blue"
+
+Q4
+let ele = document.createElement("img");
+ele.setAttribute("src", "a.png");
+console.log(ele.src.includes("a.png"));
+
+Output: true
+
+Q5
+let box = document.createElement("div");
+box.classList.toggle("active");
+box.classList.toggle("active");
+console.log(box.classList.contains("active"));
+
+Output: false
+
+Q6
+let ul = document.createElement("ul");
+let li = document.createElement("li");
+ul.appendChild(li);
+ul.removeChild(li);
+console.log(ul.children.length);
+
+Output: 0
+
+Q7
+let img = document.createElement("img");
+img.src = "photo.jpg";
+console.log(img.getAttribute("src"));
+
+Output: "photo.jpg"
+
+Q8
+let d = document.createElement("div");
+d.id = "test";
+d.id = "box";
+console.log(d.id);
+
+Output: "box"
+
+Q9
+let a = document.createElement("p");
+a.append("A");
+a.appendChild(document.createElement("span"));
+console.log(a.childNodes.length);
+
+Output: 2
+
+Q10
+let d = document.createElement("div");
+d.append("Hello");
+d.appendChild(document.createElement("p"));
+console.log(d.innerHTML);
+
+output:hello<p></p> -->
+
++

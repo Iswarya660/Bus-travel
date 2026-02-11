@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <h1>welcome browser object model</h1> -->
+     
+<script>
+  const para = document.createElement("p")
+  para.innerHTML = "Hello everyone my name is iswarya iam from andhrapradesh"
+  para.style.color = "purple"
+  para.style.fontFamily="italic"
+  document.body.append(para)
+
+
+    const heading = document.createElement("h2")
+    heading.textContent = "javascript" 
+    heading.style.color="red"
+    heading.style.backgroundColor="gold"
+    heading.style.width="7%"
+
+    heading.style.borderRadius="10px"
+    document.body.append(heading)
+
+  const div = document.createElement("div")
+  div.innerText = "Hello this is a div"
+  div.id = "box"
+  div.className = "container"
+  document.body.append(div)
+
+  const div1 = document.createElement("div")
+  const he1 = document.createElement("h1")
+  he1.textContent="oye"
+  const p1 = document.createElement("p")
+  p1.textContent="oye hello mimmaline"
+  div1.append(he1,p1)
+  document.body.append(div1)
+// button ki click event add cheyadam
+  const button = document.createElement("button")
+  button.textContent = "click me"
+
+  button.onclick=function (){
+    alert("button clicked")
+    prompt("enter your name")
+  }
+  button.style.color = "gray"
+  button.style.backgroundColor="blue"
+  document.body.append(button)
+  
+  // button click ki text change cheyadam
+  const btn = document.createElement("btn")
+  btn.textContent="click"
+
+  btn.addEventListener("click",()=>{
+   btn.textContent = "clicked"
+  })
+  btn.style.color="orange"
+  btn.style.backgroundColor="green"
+  btn.style.fontSize="20px"
+  btn.style.fontStyle="bold"
+  btn.style.borderRadius="3px"
+  document.body.append(btn)
+
+ 
+  // ADD EVENTLISTENR
+  button.addEventListener("click", function(){
+    alert("button clicked");
+  });
+  document.body.append(button)
+// ARROW FUNCTION USED KEYDOWN EVENT USE
+  button.addEventListener("keydown",(event)=>{
+    console.log("key pressed:", event.key);
+
+  })
+  document.body.append(button)
+
+    </script>
+</body>
+
+
+</html>

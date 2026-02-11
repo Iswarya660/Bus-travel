@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin-top:5px;
+
+        }
+        div{
+            padding:5%;
+            border:2px solid black;
+
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h3>parent</h3>
+        <div>
+            <h3>child</h3>
+
+            <div>
+                <h3>subchild</h3>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        let div_elem=document.getElementsByTagName("div")
+        div_elem[0].addEventListener("click",function(){
+            console.log("parent")
+            div_elem[0].style.backgroundColor="green";
+        },true)
+        div_elem[1].addEventListener("click",function(){
+            console.log("child")
+            div_elem[1].style.backgroundColor="orange";
+
+        },true)
+        div_elem[2].addEventListener("click",function(){
+            console.log("subchild")
+            div_elem[2].style.backgroundColor="red";
+        })
+    </script>
+</body>
+</html> 
+
+<!-- captureing phase(top-> bottom)  -->
+ <!-- parent->child->subchild -->
+  <!-- target phase ante subchild meedha click ayyedi -->
+   <!-- bubbling phase (bottom->top) -->
+    <!-- subchild->child->parent -->
+     <!-- deafault js bubbling mode work avuhtundhi bottom->top but true icchaga top to bottom vasthundhi -->
